@@ -1,0 +1,31 @@
+<h2>Trámites</h2>
+
+<div class="card" *ngIf="!puedeGestionar()">
+  <h3>Ingresar nuevo trámite</h3>
+  <input type="number" [(ngModel)]="nuevoTipoTramiteId" placeholder="ID tipo de trámite" style="margin-right:8px" />
+  <input type="text" [(ngModel)]="nuevaDescripcion" placeholder="Descripción" style="width: 300px; margin-right:8px" />
+  <button (click)="crear()">Crear trámite</button>
+</div>
+
+<p *ngIf="error" style="color:red">{{ error }}</p>
+<p *ngIf="cargando">Cargando...</p>
+
+<div class="card" *ngFor="let t of tramites">
+  <strong>#{{ t.id }}</strong> — {{ t.descripcion }}
+  <span class="badge" [ngClass]="t.estado">{{ t.estado }}</span>
+  <div style="font-size:12px;color:#666">
+    Vecino: {{ t.vecinoUsername }} · Creado: {{ t.fechaCreacion | date:'short' }}
+    <span *ngIf="t.funcionarioAsignado"> · Funcionario: {{ t.funcionarioAsignado }}</span>
+  </div>
+
+  <div *ngIf="puedeGestionar()" style="margin-top:8px">
+    <button *ngIf="siguienteEstado(t)" (click)="avanzarEstado(t)">
+      Avanzar a {{ siguienteEstado(t) }}
+    </button>
+    <button *ngIf="t.estado !== 'RESUELTO' && t.estado !== 'RECHAZADO'" (click)="rechazar(t)" style="background:#dc3545;margin-left:8px">
+      Rechazar
+    </button>
+  </div>
+</div>
+
+<p *ngIf="!cargando && tramites.length === 0">No hay trámites para mostrar.</p>

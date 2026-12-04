@@ -1,0 +1,19 @@
+<h2>Catálogo de trámites</h2>
+
+<div class="card">
+  <h3>Nuevo tipo de trámite</h3>
+  <input type="text" [(ngModel)]="nuevoNombre" placeholder="Nombre" style="margin-right:8px" />
+  <input type="text" [(ngModel)]="nuevoRequisitos" placeholder="Requisitos" style="width:250px; margin-right:8px" />
+  <input type="number" [(ngModel)]="nuevoCupo" placeholder="Cupo diario" style="width:100px; margin-right:8px" />
+  <button (click)="crear()">Crear</button>
+</div>
+
+<p *ngIf="error" style="color:red">{{ error }}</p>
+
+<div class="card" *ngFor="let t of tipos">
+  <strong>{{ t.nombre }}</strong>
+  <div style="font-size:13px;color:#666">{{ t.requisitos }}</div>
+  <div>Cupo: {{ t.cupoDiarioDisponible }} / {{ t.cupoDiarioTotal }}</div>
+</div>
+
+<p *ngIf="tipos.length === 0">No hay tipos de trámite registrados.</p>

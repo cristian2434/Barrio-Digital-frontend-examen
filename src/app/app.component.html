@@ -1,0 +1,23 @@
+<div class="topbar">
+  <strong>BarrioDigital</strong>
+
+  <nav *ngIf="isLoggedIn">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/requests" routerLinkActive="active">Trámites</a>
+    <a *ngIf="roleService.hasAnyRole(['Admin','Operador'])" routerLink="/catalog" routerLinkActive="active">Catálogo</a>
+    <a *ngIf="roleService.hasRole('Admin')" routerLink="/reports" routerLinkActive="active">Reportería</a>
+    <a *ngIf="roleService.hasAnyRole(['Admin','Auditor'])" routerLink="/audit" routerLinkActive="active">Auditoría</a>
+  </nav>
+
+  <div>
+    <span *ngIf="isLoggedIn" style="margin-right: 12px;">
+      {{ roleService.getDisplayName() }} ({{ roleService.getRoles().join(', ') }})
+    </span>
+    <button *ngIf="!isLoggedIn" (click)="login()">Iniciar sesión con Microsoft</button>
+    <button *ngIf="isLoggedIn" (click)="logout()">Cerrar sesión</button>
+  </div>
+</div>
+
+<div class="container">
+  <router-outlet></router-outlet>
+</div>
