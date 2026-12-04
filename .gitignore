@@ -1,0 +1,30 @@
+# Dependencias
+/node_modules
+
+# Build
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Angular cache
+.angular/cache
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Mac/OS
+.DS_Store
+
+# Logs
+npm-debug.log
+yarn-error.log
+
+# Variables de entorno / secretos
+.env
